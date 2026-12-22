@@ -15,6 +15,30 @@ import { join } from 'node:path'
 import { PACKAGE, hostLabel, resolveTarget } from './tools/target.mjs'
 
 const argv = process.argv.slice(2)
+if (argv.includes('--help') || argv.includes('-h')) {
+  console.log(`从 DSH profile 卸载 ${PACKAGE}。\n\n  node uninstall.mjs                  自动判断 profile\n  node uninstall.mjs --dsh-go         指定 DSH Go 的 web profile\n  node uninstall.mjs --desktop        指定 desktop profile\n  node uninstall.mjs --profile <名或目录>  指定 profile`)
+  process.exit(0)
+}
+
+for (let index = 0; index < argv.length; index += 1) {
+  const arg = argv[index]
+  if (arg === '--profile') {
+    const value = argv[index + 1]
+    if (value === undefined || value === '' || value.startsWith('--')) {
+      console.error('--profile 后面要跟 profile 名或目录，例如 --profile web')
+      process.exit(2)
+    }
+    index += 1
+  } else if (arg !== '--dsh-go' && arg !== '--desktop') {
+    console.error(`未知参数：${arg}`)
+    process.exit(2)
+  }
+}
+if (argv.includes('--dsh-go') && argv.includes('--desktop')) {
+  console.error('--dsh-go 与 --desktop 不能同时使用')
+  process.exit(2)
+}
+
 const at = argv.indexOf('--profile')
 if (at !== -1 && (argv[at + 1] === undefined || argv[at + 1].startsWith('--'))) {
   console.error('--profile 后面要跟 profile 名或目录，例如 --profile web')

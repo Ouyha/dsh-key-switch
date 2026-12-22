@@ -408,7 +408,7 @@ test('原本没有显示名的提供商：关掉时把后缀连同这个键一�
   const anchor = await store.anchorOf(credentials, await store.readEntry('xingchi'))
   const entry = await store.readEntry('xingchi')
   await syncRoutes(settings, discoveredNow(), 'xingchi', entry, store.accountsOf(entry), anchor)
-  assert.equal('displayName' in settings.providers.xingchi, false, '当前密钥不属于任何账号时，基路由不加后缀')
+  assert.equal(settings.providers.xingchi.displayName, 'xingchi', '当前密钥不属于任何账号时，基路由只写原名、不加后缀')
   assert.equal(settings.providers[`xingchi-ks-${id}`].displayName, 'xingchi · 2222')
 
   await store.setSessionRoutes(credentials, discoveredNow().providers, { provider: 'xingchi', enabled: false })
